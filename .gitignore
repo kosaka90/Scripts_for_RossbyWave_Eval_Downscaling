@@ -8,3 +8,6 @@ application.windows32
 application.windows64
 application.macosx
 out
+
+# Data directories (runtime data not for version control)
+data/
