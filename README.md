@@ -5,9 +5,8 @@ This repository contains scripts and documentation for processing climate model 
 ## Overview
 
 The scripts in this repository provide a complete workflow for:
-- Processing raw climate model data from CMIP6 and other sources
-- Calculating Rossby wave diagnostics and patterns
-- Performing statistical downscaling of climate variables
+- Processing raw NA-CORDEX and ERA-Interm data
+- Calculating Rossby wave diagnostics
 - Generating comprehensive plots and visualizations
 
 ## Requirements
@@ -86,7 +85,7 @@ The main bash template script `process_climate_data.sh` orchestrates the entire 
 
 **Process specific model and time period:**
 ```bash
-./process_climate_data.sh --model CMIP6 --experiment historical \
+./process_climate_data.sh --model NA-CORDEX --experiment eval \
   --variable tas --start-year 1980 --end-year 2010
 ```
 
@@ -97,17 +96,17 @@ The main bash template script `process_climate_data.sh` orchestrates the entire 
 
 **Using environment variables:**
 ```bash
-export MODEL_NAME="CMIP6"
-export EXPERIMENT="ssp585"
-export VARIABLE="pr"
-export START_YEAR=2020
-export END_YEAR=2050
+export MODEL_NAME="NA-CORDEX"
+export EXPERIMENT="eval"
+export VARIABLE="u200"
+export START_YEAR=1980
+export END_YEAR=2010
 ./process_climate_data.sh
 ```
 
 ## Script Descriptions
 
-### Bash Template Script
+### Bash overview Script
 
 **`process_climate_data.sh`** - Main orchestration script
 - Configures processing parameters and directory structure
@@ -160,48 +159,14 @@ The following Python scripts should be placed in the `python_scripts/` directory
    - Propagation patterns
    - Teleconnection maps
 
-## Input Data
+### Jupyter Notebooks
 
-Place input climate model data in the `data/input/` directory. Supported formats:
-- NetCDF (*.nc)
-- GRIB (if NCL/Python tools support it)
 
-Expected variables (examples):
-- `tas` - Near-surface air temperature
-- `pr` - Precipitation
-- `ua` - Zonal wind
-- `va` - Meridional wind
-- `zg` - Geopotential height
+## Processed Data
 
-## Output
+The data used in the analysis are available from NERSC Science Gateway
+at: https://portal.nersc.gov/archive/home/k/ksa/www/FACETS/CAM-MPAS/processed/eval/NAM-22i
 
-All output files are saved in the `data/output/` directory:
-- Processed data files (NetCDF format)
-- Rossby wave diagnostic files
-- Downscaled data files
-- Generated plots (PNG, PDF formats)
-- Processing logs
-
-## Logging
-
-All processing logs are saved in `data/output/logs/`:
-- `process.log` - Main processing log with timestamps
-- `ncl_*.log` - Individual NCL script logs
-- `python_*.log` - Individual Python script logs
-
-## Configuration
-
-The main script uses the following default configuration:
-
-```bash
-MODEL_NAME=CMIP6           # Climate model name
-EXPERIMENT=historical      # Experiment type
-VARIABLE=tas              # Variable to process
-START_YEAR=1980           # Start year
-END_YEAR=2010             # End year
-```
-
-These can be overridden via command-line arguments or environment variables.
 
 ## Error Handling
 
@@ -216,16 +181,10 @@ The script includes comprehensive error handling:
 
 **NCL not found:**
 - Install NCL from https://www.ncl.ucar.edu/
-- Ensure NCL is in your PATH
 
 **Python package not found:**
 - Install required packages: `pip install numpy xarray matplotlib cartopy netCDF4`
 
-**Script not executable:**
-- Run: `chmod +x process_climate_data.sh`
-
-**No input data:**
-- Place climate model data files in `data/input/` directory
 
 ## Citation
 
@@ -237,12 +196,12 @@ If you use these scripts in your research, please cite:
 
 ## License
 
-[License information to be added]
+Creative Commons Attribution 4.0 International
 
 ## Contact
 
-For questions or issues, please open an issue on the GitHub repository.
+Koichi Sakaguchi (koichi.sakaguchi@pnnl.gov)
 
 ## Acknowledgments
 
-These scripts accompany research submitted to Geoscientific Model Development (GMD).
+This work is supported by the Department of Energy Office of Science award number DE-SC0016605, “A Framework for Improving Analysis and Modeling of Earth System and Intersectoral Dynamics at Regional Scales.”
