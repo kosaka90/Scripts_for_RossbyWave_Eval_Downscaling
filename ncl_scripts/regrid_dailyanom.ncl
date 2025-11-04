@@ -2,21 +2,11 @@ load "$NCARG_ROOT/lib/ncarg/nclscripts/contrib/cd_inv_string.ncl"
 load "$NCARG_ROOT/lib/ncarg/nclscripts/contrib/calendar_decode2.ncl"
 load "$NCARG_ROOT/lib/ncarg/nclscripts/esmf/ESMF_regridding.ncl"
 load "/global/common/software/m1867/NCL/ksa/KSA_functions.ncl"
-;load "/glade/u/home/ksa/NCL/KSA_functions.ncl"  ;NCAR
-load "/global/common/software/m1867/NCL/ksa/KSA_functions.ncl"  ;NERSC
 
 begin 
     ;;;;; specify the input and output directories ;;;;;
-    nersc_host = getenv("NERSC_HOST")
-    if(ismissing(nersc_host)) then
-        remapdir = "/glade/work/ksa/FACETS/DCA/gridmaps" ;NCAR
-        indir_root = "/glade/derecho/scratch/ksa/DCA/data"
-        latlonfile = (remapdir + "/cmip6_256x512_latlon.nc")
-        outdir = "/glade/work/ksa/FACETS/DCA/climdata/yday"
-    else ;NERSC
-        indir_root = "/pscratch/sd/k/ksa/simulation/FACETS"
-        remapdir = "/global/cfs/cdirs/m2637/ksa/gridmaps"
-    end if
+    indir_root = "/pscratch/sd/k/ksa/simulation/FACETS"
+    remapdir = "/global/cfs/cdirs/m2637/ksa/gridmaps"
 end
 
 

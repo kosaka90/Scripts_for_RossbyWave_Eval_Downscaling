@@ -6,26 +6,12 @@ load "/global/common/software/m1867/NCL/ksa/KSA_functions.ncl"  ;NERSC
 
 begin 
     ;;;;; specify the input and output directories ;;;;;
-    nersc_host = getenv("NERSC_HOST")
-    if(ismissing(nersc_host)) then
-    
-        remapdir = "/glade/work/ksa/FACETS/DCA/gridmaps" ;NCAR
-        indir_root = "/glade/derecho/scratch/ksa/DCA/data"
-        latlonfile = (remapdir + "/cmip6_256x512_latlon.nc")
-        outdir = "/glade/work/ksa/FACETS/DCA/climdata"
-        ;load "/glade/u/home/ksa/NCL/KSA_functions.ncl"
-    
-    else ;NERSC
-        indir_root = "/pscratch/sd/k/ksa/simulation/FACETS"
-        remapdir = "/global/cfs/cdirs/m2637/ksa/gridmaps"
-        ;indir = ("/pscratch/sd/k/ksa/simulation/FACETS/" + icase + "/day" )
-        ;outdir = "/global/cfs/cdirs/m2637/ksa/climdata"
-        outdir = "/pscratch/sd/k/ksa/simulation/FACETS/climdata"
-        ;load "/global/common/software/m1867/NCL/ksa/KSA_functions.ncl"
-    
-    end if
-end
 
+    indir_root = "/pscratch/sd/k/ksa/simulation/FACETS"
+    remapdir = "/global/cfs/cdirs/m2637/ksa/gridmaps"
+    outdir = "/pscratch/sd/k/ksa/simulation/FACETS/climdata"
+    
+end
 
 ;base state: all-year, all-frequency time mean and spatialy smoothed, for a given season
 ;perturbed state; deviation from the base state for each month(?) or day(?) or seasonal mean(?)
