@@ -1,0 +1,17 @@
+! File: ray_namelist.nml
+! Purpose: Provides run-time parameters to 
+!          'ray_rk4_nuniform_batch_nml.f90'
+! This region covers the base point in Figure S3 middle column
+! oF Li et al., 2019, and the wavesource rgion in Figure 5 of
+! Chen et al. 2023
+&ray_namelist
+    lon0   = 200.0    ! ...or at the end of a line.
+    lat0   = 10.0
+    cx     = 22   
+    cy     = 12 
+    nx     = 2.
+    ny     = 2.
+    InDir  = '/global/cfs/cdirs/m2637/ksa/ray/input'
+    OutDir  = '/global/cfs/cdirs/m2637/ksa/ray/output'
+    iseason  = '06'
+/

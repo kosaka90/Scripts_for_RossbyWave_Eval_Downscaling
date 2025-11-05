@@ -1,0 +1,18 @@
+! File: netcdf2bin_namelist.nml
+! Purpose: Provides run-time parameters to 
+!          'UVclim_netcdf2bin_cmdinput_nml.f90'
+! icase: input data/model name + its native grid
+!e.g.,'cam-mpas_mp137218a',regcm4_NAM-22, wrf_NAM-22 (driven by ERAI)
+!MPI-ESM-LR_MPI-ESM-LR,  HadGEM2-ES_HadGEM2-ES_2deg, ERAI_ERAI_g4
+!regcm4_NAM-22_HadGEM2-ES, wrf_NAM-22_HadGEM2-ES, driven by HadGEM2-ES
+!wrf_NAM-22_MPI-ESM-LR, wrf_NAM-22_MPI-ESM-LR, driven by MPI-ESM-LR
+
+&netcdf2bin_namelist
+    iseason   = '08'
+    plevel   = 200
+    styr = 1980
+    edyr = 2010
+    icase     = 'regcm4_NAM-22_MPI-ESM-LR'  
+    indir  = '/global/cfs/cdirs/m2637/ksa/ray/input'
+    outdir = '/global/cfs/cdirs/m2637/ksa/ray/input'
+/
