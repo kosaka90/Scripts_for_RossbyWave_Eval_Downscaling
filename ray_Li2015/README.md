@@ -47,3 +47,22 @@ According to the copy right license, please do not distribute the modified sourc
 #### B. ray_namelist_EPacific.nml
 
 - Example namelist for the ray tracing program
+
+
+### 3. Workflow
+
+1. Create U and V climatological mean (monthly), saved in NetCDF format
+
+2. Convert the U and V files from netCDF to binary format (run_netcdf2bin.sh)
+
+3. Create a Fortran namelist for a specific source region and season/month (climatology)
+
+   Need to define the source region (southwestern edge coordinate, number of source points, spacing between source points). e.g., ray_namelist_EPacific.nml
+
+4. Run the ray tracing program
+
+5. For plotting the probability of Rossby wave propagation at each grid point, run the Jupyter notebook process_ray-prob.ipynb
+
+6. Use plotcases_ray-prob.ipynb to make contour plots of Rossby ray probability
+
+7. Use plot_ray.ipynb to plot individual rays over a map
