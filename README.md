@@ -1,190 +1,74 @@
 # Scripts for Rossby Wave Evaluation and Downscaling
 
-This repository contains scripts and documentation for processing climate model data, evaluating Rossby wave patterns, and performing downscaling analysis. These scripts accompany a manuscript to be submitted to Geoscientific Model Development (GMD).
-
-## Overview
-
-The scripts in this repository provide a complete workflow for:
-- Processing raw NA-CORDEX and ERA-Interm data
-- Calculating Rossby wave diagnostics
-- Generating comprehensive plots and visualizations
+This repository contains scripts and documentation for processing the NA-CORDEX model data and ERA-Interim reanalysis data for the diagnostics of climatological mean winds, Rossby wave wave activity flux, Rossby wave ray tracing, and visualization of these diagnostics as presented in the manuscript Sakaguchi et al., submitted to Geoscientific Model Development (GMD).
 
 ## Requirements
 
 ### Software Dependencies
 
-- **NCL (NCAR Command Language)** - Required for climate data processing
-  - Version 6.6.0 or higher recommended
+- **NCL (NCAR Command Language)** 
+  - Version 6.6.2 is used (Version 6.6.0 or higher recommended)
   - Download from: https://www.ncl.ucar.edu/
+  - DOI: http://dx.doi.org/10.5065/D6WD3XH5
 
-- **Python 3** - Required for data analysis and visualization
-  - Version 3.7 or higher recommended
-
-### Python Packages
-
-Required Python packages (install via pip or conda):
-```bash
-pip install numpy xarray matplotlib cartopy netCDF4 scipy pandas
-```
-
-Or using conda:
-```bash
-conda install numpy xarray matplotlib cartopy netCDF4 scipy pandas
-```
+- **Python 3** 
+  - Version 3.9.18 is used
+  - Main packages used:
+      - bottleneck
+      - cartopy
+      - ipykernel
+      - jupyter
+      - matplotlib
+      - numpy
+      - scipy
+      - wrf-python
+      - xarray
 
 ## Repository Structure
 
 ```
 Scripts_for_RossbyWave_Eval_Downscaling/
-├── process_climate_data.sh       # Main bash template script
-├── ncl_scripts/                   # NCL scripts for data processing
-│   ├── process_raw_data.ncl       # Process raw climate model output
-│   ├── calculate_rossby_waves.ncl # Calculate Rossby wave diagnostics
-│   └── downscale_data.ncl         # Perform statistical downscaling
-├── python_scripts/                # Python scripts for analysis and plotting
-│   ├── analyze_data.py            # Analyze processed data
-│   ├── generate_plots.py          # Generate standard plots
-│   └── plot_rossby_waves.py       # Generate Rossby wave diagnostic plots
-├── data/                          # Data directory
-│   ├── input/                     # Input climate model data
-│   └── output/                    # Processed output and results
-│       ├── plots/                 # Generated plots
-│       └── logs/                  # Processing logs
+├── jupyter/                       # Jupyter notebooks for analysis and visualization
+│   ├── cont_mean_facets.ipynb     # Create contour plots of climatology variables
+│   ├── plot_ray.ipynb             # Plot individual Rossby rays over a map
+│   ├── plot_Wvector.ipynb         # Make contour and quiver plots for W-vector 
+│   ├── plotcases_ray-prob.ipynb   # Contour plots of Rossby wave propagation probabilities
+│   ├── process_ray-prob.ipynb     # Calculate Rossby wave ray statistics
+│   └── README.md                  # Documentation for jupyter notebooks
+├── ncl_scripts/                   
+│   ├── calc_clim.ncl              # Calculate climatological means
+│   ├── calc_dailystats_wrf_rawdata.ncl # Calculate daily statistics from WRF raw data
+│   ├── calc_pctile_clim.ncl       # Calculate percentile climatology
+│   ├── concat_cammpas_day.ncl     # Concatenate CAM-MPAS daily data
+│   ├── concat_ERAI_plevs.ncl      # Concatenate ERA-Interim pressure level data
+│   ├── concat_ERAI_sfc_daily.ncl  # Concatenate ERA-Interim surface daily data
+│   ├── concat_pinterp_cammpas_day.ncl # Concatenate pressure-interpolated CAM-MPAS daily data
+│   ├── diag_heatwave.ncl          # Diagnose heatwave conditions
+│   ├── get_uv_kinematics_dca_clim.ncl # Get kinematic variables from climatology U and V
+│   ├── mynclfunc_FACETS.ncl       # Custom NCL functions
+│   ├── patch_LAMs2global.ncl      # Patch Limited Area Models to global grid
+│   ├── prepro_Li2015_dca.ncl      # Preprocessing for Li2015 DCA analysis
+│   ├── QGWvector_DCA_smsc.ncl     # Calculate quasi-geostrophic W-vector
+│   ├── regrid_clim.ncl            # Regrid climatological data
+│   ├── regrid_dailyanom.ncl       # Regrid daily anomaly data
+│   ├── Wvec_cor_region.ncl        # W-vector correlation analysis
+│   └── README.md                  # Documentation for NCL scripts
+├── python_scripts/                
+│   ├── facets_tools.py            # Tools and utilities for this analysis
+│   └── README.md                  # Documentation for Python scripts
+├── ray_Li2015/                    # Rossby wave ray tracing by Li et al. 2015
+│   ├── code/                      # Fortran source code and build scripts
+│   │   ├── bld_ray_pm.sh          # Build script for ray tracing code
+│   │   ├── netcdf2bin_namelist.nml # Namelist for NetCDF to binary conversion
+│   │   ├── ray_rk4_nuniform_batch_nml.f90 # Main ray tracing Fortran code
+│   │   ├── run_netcdf2bin.sh      # Script to run NetCDF to binary conversion
+│   │   └── UVclim_netcdf2bin_cmdinput_nml.f90 # UV climatology NetCDF to binary converter
+│   ├── scripts/                   
+│   │   ├── ray_namelist_EPacific.nml # Namelist configuration for Eastern Pacific example
+│   │   └── run-batch_ERAI_06.sl   # Batch job script for ERA-Interim data on NERSC
+│   └── README.md                  # Documentation for ray tracing workflow
 └── README.md                      # This file
 ```
-
-## Usage
-
-### Main Processing Script
-
-The main bash template script `process_climate_data.sh` orchestrates the entire workflow:
-
-```bash
-./process_climate_data.sh [OPTIONS]
-```
-
-### Command Line Options
-
-- `-h, --help` - Show help message
-- `-m, --model MODEL` - Model name (default: CMIP6)
-- `-e, --experiment EXP` - Experiment name (default: historical)
-- `-v, --variable VAR` - Variable to process (default: tas - temperature)
-- `-s, --start-year YEAR` - Start year for analysis (default: 1980)
-- `--end-year YEAR` - End year for analysis (default: 2010)
-- `--skip-raw` - Skip raw data processing
-- `--skip-rossby` - Skip Rossby wave calculation
-- `--skip-downscale` - Skip downscaling
-- `--skip-plots` - Skip plot generation
-
-### Example Usage
-
-**Basic usage with defaults:**
-```bash
-./process_climate_data.sh
-```
-
-**Process specific model and time period:**
-```bash
-./process_climate_data.sh --model NA-CORDEX --experiment eval \
-  --variable tas --start-year 1980 --end-year 2010
-```
-
-**Skip certain processing steps:**
-```bash
-./process_climate_data.sh --skip-downscale --skip-plots
-```
-
-**Using environment variables:**
-```bash
-export MODEL_NAME="NA-CORDEX"
-export EXPERIMENT="eval"
-export VARIABLE="u200"
-export START_YEAR=1980
-export END_YEAR=2010
-./process_climate_data.sh
-```
-
-## Script Descriptions
-
-### Bash overview Script
-
-**`process_climate_data.sh`** - Main orchestration script
-- Configures processing parameters and directory structure
-- Calls NCL scripts for climate data processing
-- Calls Python scripts for analysis and visualization
-- Provides error handling and logging
-- Supports flexible configuration via command-line or environment variables
-
-### NCL Scripts (Template)
-
-The following NCL scripts should be placed in the `ncl_scripts/` directory:
-
-1. **`process_raw_data.ncl`** - Process raw climate model output
-   - Reads raw model data from input directory
-   - Performs quality control and data validation
-   - Regridding and interpolation if needed
-   - Saves processed data in standard format
-
-2. **`calculate_rossby_waves.ncl`** - Calculate Rossby wave diagnostics
-   - Computes wave number decomposition
-   - Calculates phase speeds and amplitudes
-   - Identifies wave patterns and teleconnections
-   - Outputs wave diagnostic files
-
-3. **`downscale_data.ncl`** - Perform statistical downscaling
-   - Applies downscaling algorithms
-   - Bias correction and calibration
-   - Generates high-resolution output
-   - Validates downscaled results
-
-### Python Scripts (Template)
-
-The following Python scripts should be placed in the `python_scripts/` directory:
-
-1. **`analyze_data.py`** - Analyze processed climate data
-   - Statistical analysis of climate variables
-   - Calculate trends and anomalies
-   - Compute correlation and regression
-   - Generate summary statistics
-
-2. **`generate_plots.py`** - Generate standard visualization plots
-   - Time series plots
-   - Spatial maps and distributions
-   - Comparison plots between models/observations
-   - Diagnostic plots
-
-3. **`plot_rossby_waves.py`** - Generate Rossby wave diagnostic plots
-   - Wave number spectra
-   - Phase space diagrams
-   - Propagation patterns
-   - Teleconnection maps
-
-### Jupyter Notebooks
-
-
-## Processed Data
-
-The data used in the analysis are available from NERSC Science Gateway
-at: https://portal.nersc.gov/archive/home/k/ksa/www/FACETS/CAM-MPAS/processed/eval/NAM-22i
-
-
-## Error Handling
-
-The script includes comprehensive error handling:
-- Checks for required dependencies (NCL, Python, packages)
-- Validates directory structure
-- Logs all operations with timestamps
-- Exits gracefully on errors with informative messages
-- Continues with warnings for optional steps
-
-## Troubleshooting
-
-**NCL not found:**
-- Install NCL from https://www.ncl.ucar.edu/
-
-**Python package not found:**
-- Install required packages: `pip install numpy xarray matplotlib cartopy netCDF4`
-
 
 ## Citation
 
