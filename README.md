@@ -80,7 +80,12 @@ If you use these scripts in your research, please cite:
 
 ## License
 
-Creative Commons Attribution 4.0 International
+Creative Commons Attribution 4.0 International for all files except those under the ray_Li2015/ directory, which is under: 
+Copyright (C) 2015, Yanjie Li, Sen Zhao, and Jianping Li
+
+## Repository
+
+https://github.com/kosaka90/Scripts_for_RossbyWave_Eval_Downscaling
 
 ## Contact
 
