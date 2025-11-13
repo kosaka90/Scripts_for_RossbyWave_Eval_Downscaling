@@ -82,7 +82,13 @@ Creative Commons Attribution 4.0 International
 
 ## Repository
 
+### Scripts
+
 https://github.com/kosaka90/Scripts_for_RossbyWave_Eval_Downscaling
+
+### Processed data used in the manuscript
+
+https://portal.nersc.gov/archive/home/k/ksa/www/FACETS/RossbyWave_Eval_Downscaling
 
 ## Contact
 
