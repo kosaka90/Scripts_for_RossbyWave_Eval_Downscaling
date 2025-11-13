@@ -58,9 +58,7 @@ Scripts_for_RossbyWave_Eval_Downscaling/
 │   └── README.md                  # Documentation for Python scripts
 ├── ray_Li2015/                    # Rossby wave ray tracing by Li et al. 2015
 │   ├── code/                      # Fortran source code and build scripts
-│   │   ├── bld_ray_pm.sh          # Build script for ray tracing code
 │   │   ├── netcdf2bin_namelist.nml # Namelist for NetCDF to binary conversion
-│   │   ├── ray_rk4_nuniform_batch_nml.f90 # Main ray tracing Fortran code
 │   │   ├── run_netcdf2bin.sh      # Script to run NetCDF to binary conversion
 │   │   └── UVclim_netcdf2bin_cmdinput_nml.f90 # UV climatology NetCDF to binary converter
 │   ├── scripts/                   
@@ -80,8 +78,7 @@ If you use these scripts in your research, please cite:
 
 ## License
 
-Creative Commons Attribution 4.0 International for all files except those under the ray_Li2015/ directory, which is under: 
-Copyright (C) 2015, Yanjie Li, Sen Zhao, and Jianping Li
+Creative Commons Attribution 4.0 International
 
 ## Repository
 
